@@ -1,0 +1,249 @@
+.profile-page {
+  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.03), transparent 45%);
+}
+
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 850px;
+}
+
+.profile-loader-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+/* Profile Header Card */
+.profile-header-card {
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.profile-banner {
+  height: 160px;
+  background: var(--gradient-main);
+  opacity: 0.85;
+}
+
+.profile-header-content {
+  padding: 0 40px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: -60px;
+  position: relative;
+  gap: 20px;
+}
+
+.avatar-section {
+  position: relative;
+}
+
+.profile-avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid white;
+  box-shadow: var(--shadow-md);
+  background: white;
+}
+
+.profile-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.info-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.info-title-row h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-main);
+}
+
+.btn-edit-profile, .btn-follow-profile {
+  padding: 8px 16px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.profile-bio-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+.profile-meta-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Stats Row */
+.profile-stats-row {
+  display: flex;
+  gap: 32px;
+  margin-top: 16px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 20px;
+  width: 100%;
+}
+
+.stat-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.stat-item strong {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.stat-item span {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Edit Form */
+.profile-edit-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-grid .full-width {
+  grid-column: span 2;
+}
+
+.textarea-bio {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.edit-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 20px;
+}
+
+.edit-form-actions button {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+/* Posts section */
+.profile-posts-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-main);
+  padding-left: 4px;
+}
+
+.section-title h3 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.profile-posts-loader {
+  display: flex;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+.profile-posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.empty-profile-posts {
+  padding: 40px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Error Container */
+.error-container {
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 500px;
+  margin: 40px auto;
+}
+
+@media (max-width: 768px) {
+  .profile-header-content {
+    padding: 0 20px 30px;
+    align-items: center;
+    text-align: center;
+  }
+  .profile-avatar-large {
+    width: 100px;
+    height: 100px;
+  }
+  .info-title-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .profile-stats-row {
+    justify-content: center;
+    gap: 20px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-grid .full-width {
+    grid-column: span 1;
+  }
+}

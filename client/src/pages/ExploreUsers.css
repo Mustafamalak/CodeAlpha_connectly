@@ -1,0 +1,105 @@
+.explore-page {
+  background: radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.04), transparent 45%);
+}
+
+.explore-container {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Explore Header */
+.explore-header {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 24px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-main);
+}
+
+.explore-icon {
+  color: var(--primary);
+}
+
+.title-row h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.explore-tagline {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.search-bar-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  max-width: 500px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  padding-left: 44px;
+}
+
+/* Grid Layout */
+.explore-loader {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.explore-grid-wrapper {
+  width: 100%;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* Empty Explore Card */
+.empty-explore {
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+}
+
+.empty-icon {
+  color: var(--text-muted);
+}
+
+.empty-explore h3 {
+  font-size: 18px;
+  font-weight: 750;
+  color: var(--text-main);
+}
+
+.empty-explore p {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 300px;
+  line-height: 1.5;
+}

@@ -1,71 +1,70 @@
 import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-
-const Placeholder = ({ title }) => {
-  return (
-    <main className="page">
-      <section className="container card" style={{ padding: "34px" }}>
-        <span className="badge">Connectly</span>
-        <h1
-          style={{
-            marginTop: "14px",
-            fontSize: "46px",
-            letterSpacing: "-0.06em",
-          }}
-        >
-          {title}
-        </h1>
-        <p style={{ marginTop: "10px", color: "#64748b", lineHeight: "1.7" }}>
-          This page will be added in the next step.
-        </p>
-      </section>
-    </main>
-  );
-};
+import Home from "./pages/Home.jsx";
+import Login from "./pages/Login.jsx";
+import Signup from "./pages/Signup.jsx";
+import Feed from "./pages/Feed.jsx";
+import Profile from "./pages/Profile.jsx";
+import ExploreUsers from "./pages/ExploreUsers.jsx";
+import MyNetwork from "./pages/MyNetwork.jsx";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Placeholder title="Home Page" />} />
-      <Route path="/login" element={<Placeholder title="Login Page" />} />
-      <Route path="/signup" element={<Placeholder title="Signup Page" />} />
+    <div className="app-layout">
+      {/* Brand logo gradient helper for Webkit gradient SVGs */}
+      <svg width="0" height="0" style={{ position: "absolute", zIndex: -1 }}>
+        <defs>
+          <linearGradient id="blue-purple-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#3b82f6" />
+            <stop offset="100%" stopColor="#8b5cf6" />
+          </linearGradient>
+        </defs>
+      </svg>
+      
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
 
-      <Route
-        path="/feed"
-        element={
-          <ProtectedRoute>
-            <Placeholder title="Feed Page" />
-          </ProtectedRoute>
-        }
-      />
+        <Route
+          path="/feed"
+          element={
+            <ProtectedRoute>
+              <Feed />
+            </ProtectedRoute>
+          }
+        />
 
-      <Route
-        path="/profile/:id"
-        element={
-          <ProtectedRoute>
-            <Placeholder title="Profile Page" />
-          </ProtectedRoute>
-        }
-      />
+        <Route
+          path="/profile/:id"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
 
-      <Route
-        path="/explore"
-        element={
-          <ProtectedRoute>
-            <Placeholder title="Explore Users Page" />
-          </ProtectedRoute>
-        }
-      />
+        <Route
+          path="/explore"
+          element={
+            <ProtectedRoute>
+              <ExploreUsers />
+            </ProtectedRoute>
+          }
+        />
 
-      <Route
-        path="/network"
-        element={
-          <ProtectedRoute>
-            <Placeholder title="My Network Page" />
-          </ProtectedRoute>
-        }
-      />
-    </Routes>
+        <Route
+          path="/network"
+          element={
+            <ProtectedRoute>
+              <MyNetwork />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </div>
   );
 }
 

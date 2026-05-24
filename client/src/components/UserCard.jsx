@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
-import { MapPin, UserPlus, UserMinus } from "lucide-react";
+import { MapPin, UserPlus, UserMinus, Eye } from "lucide-react";
 import "./UserCard.css";
 
 const UserCard = ({ user, onFollowToggle }) => {
@@ -10,14 +10,13 @@ const UserCard = ({ user, onFollowToggle }) => {
 
     const handleFollowClick = (e) => {
         e.preventDefault();
-        e.stopPropagation();
         if (onFollowToggle) {
             onFollowToggle(user._id || user.id);
         }
     };
 
     return (
-        <Link to={`/profile/${user._id || user.id}`} className="user-card card card-hover">
+        <div className="user-card card card-hover">
             <div className="user-card-avatar-wrapper">
                 <img 
                     src={user.avatar || "https://images.unsplash.com/photo-1511367461989-f85a21fda167"} 
@@ -40,35 +39,42 @@ const UserCard = ({ user, onFollowToggle }) => {
 
             <div className="user-card-stats">
                 <div>
-                    <span>{user.followers?.length || 0}</span>
+                    <span>{user.followers?.length || user.followersCount || 0}</span>
                     <label>Followers</label>
                 </div>
                 <div className="stat-divider"></div>
                 <div>
-                    <span>{user.following?.length || 0}</span>
+                    <span>{user.following?.length || user.followingCount || 0}</span>
                     <label>Following</label>
                 </div>
             </div>
 
-            {currentUser && (currentUser.id || currentUser._id) !== (user._id || user.id) && (
-                <button 
-                    onClick={handleFollowClick}
-                    className={`btn user-card-btn ${isFollowing ? "btn-secondary" : "btn-primary"}`}
-                >
-                    {isFollowing ? (
-                        <>
-                            <UserMinus size={14} />
-                            <span>Unfollow</span>
-                        </>
-                    ) : (
-                        <>
-                            <UserPlus size={14} />
-                            <span>Follow</span>
-                        </>
-                    )}
-                </button>
-            )}
-        </Link>
+            <div className="user-card-actions">
+                <Link to={`/profile/${user._id || user.id}`} className="btn btn-secondary user-card-btn action-view">
+                    <Eye size={14} />
+                    <span>View Profile</span>
+                </Link>
+
+                {currentUser && (currentUser.id || currentUser._id) !== (user._id || user.id) && (
+                    <button 
+                        onClick={handleFollowClick}
+                        className={`btn user-card-btn action-follow ${isFollowing ? "btn-secondary" : "btn-primary"}`}
+                    >
+                        {isFollowing ? (
+                            <>
+                                <UserMinus size={14} />
+                                <span>Following</span>
+                            </>
+                        ) : (
+                            <>
+                                <UserPlus size={14} />
+                                <span>Follow</span>
+                            </>
+                        )}
+                    </button>
+                )}
+            </div>
+        </div>
     );
 };
 

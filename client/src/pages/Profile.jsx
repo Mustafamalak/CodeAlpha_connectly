@@ -129,9 +129,30 @@ const Profile = () => {
     const handleEditSubmit = async (e) => {
         e.preventDefault();
         setEditError("");
-        if (!editData.name.trim()) {
+
+        const trimmedName = editData.name.trim();
+
+        if (!trimmedName) {
             setEditError("Name cannot be empty.");
             return;
+        }
+
+        if (trimmedName.length < 2) {
+            setEditError("Name must be at least 2 characters long.");
+            return;
+        }
+
+        if (editData.bio && editData.bio.length > 160) {
+            setEditError("Bio cannot exceed 160 characters.");
+            return;
+        }
+
+        if (editData.avatar.trim()) {
+            const urlRegex = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([\/\w .-]*)*\/?$/;
+            if (!urlRegex.test(editData.avatar.trim())) {
+                setEditError("Avatar must be a valid URL (e.g., https://example.com/avatar.jpg).");
+                return;
+            }
         }
 
         setEditLoading(true);

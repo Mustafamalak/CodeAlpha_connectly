@@ -37,7 +37,7 @@ const MyNetwork = () => {
 
     useEffect(() => {
         fetchNetwork();
-    }, [currentUser]);
+    }, []);
 
     const handleFollowToggle = async (userId) => {
         try {

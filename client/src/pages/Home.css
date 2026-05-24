@@ -68,15 +68,68 @@
   font-size: 15px;
 }
 
+/* Demo account block */
+.demo-credentials {
+  margin-top: 24px;
+  padding: 16px 24px;
+  max-width: 680px;
+  width: 100%;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.4);
+  border-color: rgba(226, 232, 240, 0.5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.demo-credentials h4 {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.demo-accounts-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.demo-account-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.demo-label {
+  font-weight: 750;
+  color: var(--text-main);
+}
+
+.demo-account-item code {
+  background: white;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-weight: 600;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  color: var(--accent);
+}
+
 /* Features Grid */
 .features-section {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 24px;
 }
 
 .feature-card {
-  padding: 32px;
+  padding: 32px 24px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -105,13 +158,13 @@
 }
 
 .feature-card h3 {
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 750;
   color: var(--text-main);
 }
 
 .feature-card p {
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -245,11 +298,11 @@
 
 @media (max-width: 768px) {
   .hero-title {
-    font-size: 38px;
+    font-size: 36px;
   }
 
   .hero-description {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .hero-ctas {
@@ -259,6 +312,16 @@
 
   .btn-hero {
     width: 100%;
+  }
+
+  .demo-credentials {
+    padding: 16px;
+  }
+
+  .demo-accounts-grid {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
   }
 
   .preview-content {

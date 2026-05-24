@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
-import { Sparkles, ArrowRight, Zap, Users, Shield, Heart } from "lucide-react";
+import { Sparkles, ArrowRight, FileText, Heart, UserPlus, Users } from "lucide-react";
 import "./Home.css";
 
 const Home = () => {
@@ -40,32 +40,61 @@ const Home = () => {
                             </>
                         )}
                     </div>
+
+                    {/* Demo Account Credentials */}
+                    {!user && (
+                        <div className="demo-credentials card">
+                            <h4>Quick Demo Accounts</h4>
+                            <div className="demo-accounts-grid">
+                                <div className="demo-account-item">
+                                    <span className="demo-label">Admin Demo:</span>
+                                    <code>alex@connectly.com</code>
+                                </div>
+                                <div className="demo-account-item">
+                                    <span className="demo-label">User Demo:</span>
+                                    <code>jessica@connectly.com</code>
+                                </div>
+                                <div className="demo-account-item">
+                                    <span className="demo-label">Password:</span>
+                                    <code>123456</code>
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </section>
 
                 {/* Features Section */}
                 <section className="features-section">
                     <div className="feature-card card">
                         <div className="feature-icon-wrapper blue-grad">
-                            <Zap className="feature-icon" size={24} />
+                            <FileText className="feature-icon" size={24} />
                         </div>
-                        <h3>Instant Sharing</h3>
+                        <h3>Create posts</h3>
                         <p>Share posts, code snippets, project milestones, and tech blogs effortlessly in a modern, streamlined feed.</p>
+                    </div>
+
+                    <div className="feature-card card">
+                        <div className="feature-icon-wrapper purple-grad">
+                            <Heart className="feature-icon" size={24} />
+                        </div>
+                        <h3>Like and comment</h3>
+                        <p>Engage with the community by liking updates and discussing topics in comment sections.</p>
+                    </div>
+
+                    <div className="feature-card card">
+                        <div className="feature-icon-wrapper blue-grad">
+                            <UserPlus className="feature-icon" size={24} />
+                        </div>
+                        <h3>Follow people</h3>
+                        <p>Discover other tech professionals, explore their profiles, and toggle follow/unfollow relations.</p>
                     </div>
 
                     <div className="feature-card card">
                         <div className="feature-icon-wrapper purple-grad">
                             <Users className="feature-icon" size={24} />
                         </div>
-                        <h3>Build Relationships</h3>
-                        <p>Follow top-tier tech professionals, create meaningful connections, and explore user portfolios.</p>
-                    </div>
-
-                    <div className="feature-card card">
-                        <div className="feature-icon-wrapper blue-grad">
-                            <Shield className="feature-icon" size={24} />
-                        </div>
-                        <h3>Protected Network</h3>
-                        <p>Equipped with state-of-the-art secure JWT authorization. Feel confident communicating in a professional sandbox.</p>
+                        <h3>Build your network</h3>
+                        <p>Keep track of your professional relationships with structured followers and following lists.</p>
                     </div>
                 </section>
 

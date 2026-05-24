@@ -13,13 +13,12 @@ const ExploreUsers = () => {
     const [searchQuery, setSearchQuery] = useState("");
 
     const fetchUsers = async () => {
-        setLoading(true);
         try {
             const { data } = await api.get("/users");
             setUsers(data.users || []);
         } catch (err) {
             console.error("Failed to fetch users", err);
-            // Mock users for visual shell
+            // Fallback mock users if API fails
             setUsers([
                 {
                     _id: "mock_u1",
@@ -27,8 +26,8 @@ const ExploreUsers = () => {
                     bio: "Product Manager @TechCorp | Building elegant user experiences",
                     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
                     location: "Austin, TX",
-                    followers: ["mock_u2"],
-                    following: ["mock_u3"],
+                    followers: [],
+                    following: [],
                 },
                 {
                     _id: "mock_u2",
@@ -36,8 +35,8 @@ const ExploreUsers = () => {
                     bio: "Developer Advocate @AWS | Writer & Speaker",
                     avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80",
                     location: "London, UK",
-                    followers: ["mock_u1"],
-                    following: ["mock_u4"],
+                    followers: [],
+                    following: [],
                 },
                 {
                     _id: "mock_u3",
@@ -45,7 +44,7 @@ const ExploreUsers = () => {
                     bio: "Data Scientist | Deep Learning Practitioner",
                     avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e",
                     location: "Boston, MA",
-                    followers: ["mock_u1"],
+                    followers: [],
                     following: [],
                 },
                 {
@@ -54,8 +53,8 @@ const ExploreUsers = () => {
                     bio: "Content Creator | Helping developers learn coding step-by-step",
                     avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2",
                     location: "New York, NY",
-                    followers: ["mock_u2"],
-                    following: ["mock_u1"],
+                    followers: [],
+                    following: [],
                 }
             ]);
         } finally {
@@ -70,31 +69,26 @@ const ExploreUsers = () => {
     const handleFollowToggle = async (userId) => {
         try {
             await api.put(`/users/${userId}/follow`);
-            await refreshProfile();
-            // Re-fetch users to sync follow states locally
-            const { data } = await api.get("/users");
-            setUsers(data.users || []);
-        } catch (err) {
-            console.error("Follow action failed", err);
-            // Mock follow state toggle in frontend
-            const isFollowingMock = currentUser?.following?.includes(userId);
-            let updatedFollowing = currentUser.following || [];
-            if (isFollowingMock) {
-                updatedFollowing = updatedFollowing.filter(id => id !== userId);
-            } else {
-                updatedFollowing = [...updatedFollowing, userId];
+            
+            // Refresh logged-in profile in context to update the following list
+            if (refreshProfile) {
+                await refreshProfile();
             }
-            // Trigger local reload simulation
-            setUsers(users.map(u => {
+
+            // Update UI state immediately by toggling the follower array locally
+            setUsers(prevUsers => prevUsers.map(u => {
                 if (u._id === userId || u.id === userId) {
+                    const alreadyFollowing = currentUser?.following?.includes(userId);
                     const currentFollowers = u.followers || [];
-                    const newFollowers = isFollowingMock 
-                        ? currentFollowers.filter(i => i !== currentUser._id)
-                        : [...currentFollowers, currentUser._id];
+                    const newFollowers = alreadyFollowing
+                        ? currentFollowers.filter(id => id !== (currentUser._id || currentUser.id))
+                        : [...currentFollowers, (currentUser._id || currentUser.id)];
                     return { ...u, followers: newFollowers };
                 }
                 return u;
             }));
+        } catch (err) {
+            console.error("Follow action failed", err);
         }
     };
 
